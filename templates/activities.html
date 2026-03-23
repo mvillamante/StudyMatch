@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e6e7eb;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-button {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid transparent;
+            color: #5942B0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: #5942B0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-button svg {
+            width: 1.125rem;
+            height: 1.125rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            background: linear-gradient(135deg, #5942B0 0%, #7362b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #242325;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            font-size: 1.125rem;
+        }
+
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1 1 300px;
+        }
+
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .assessment-card {
+            background: #ffffff;
+            cursor: pointer;
+            border-radius: 1rem;
+            padding: 1.75rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assessment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple) 0%, var(--light-purple) 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .assessment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #a855f7;
+        }
+
+        .assessment-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            background: #e1bee7;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+
+        .meta-item svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .card-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .add-activity-button {
+            background-color: #5942B0;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .add-activity-button:hover {
+            background-color: #4a148c;
+        }
+
+        .icon-svg {
+            width: 1.25em;
+            height: 1.25em;
+            display: inline-block;
+            fill: currentColor;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background-color: #ffffff;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-button {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        .popup-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .popup-form label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+
+        .popup-form input[type="text"],
+        .popup-form select {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .popup-form .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        .popup-form .cancel-btn {
+            background-color: #e0e0e0;
+            color: #4a4a4a;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .popup-form .save-btn {
+            background-color: #5942B0;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .popup-form .save-btn:hover {
+            background-color: #4a148c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{{ url_for('educator_dashboard') }}" class="back-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                </svg>
+                Back
+            </a>
+        </div>
+        <div class="title">{{ class_data.name }}</div>
+        <div style="width: 80px;"></div>
+    </div>
+
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Activities</h1>
+                <p class="section-subtitle">Manage and create activities for your course</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="addActivityBtn" class="add-activity-button">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    Add activity
+                </button>
+            </div>
+        </div>
+
+        <div class="card-grid" id="cardGrid">
+            {% for activity in activities %}
+            <div class="assessment-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                    </svg>
+                </div>
+                <div class="card-title">{{ activity.activity_name }}</div>
+            </div>
+            {% else %}
+            <p style="text-align: center; color: #777; width: 100%;">No activities found for this class.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+    <div id="addActivityPopup" class="popup">
+        <div class="popup-content">
+            <span class="close-button" onclick="closePopup()">&times;</span>
+            <div class="popup-header">Create Activity</div>
+            <!-- Form action now points to the API route with class_id -->
+            <form id="addActivityForm" class="popup-form" data-class-id="{{ class_id }}">
+                <label for="activityName">Activity Name</label>
+                <input type="text" id="activityName" name="activityName" placeholder="e.g., Module 3 Assessment - Set A"
+                    required>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closePopup()">Cancel</button>
+                    <button type="submit" class="save-btn">Save</button>
+                </div>
+            </form>
+            <div id="popupMessage" class="message-box"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var popup = document.getElementById("addActivityPopup");
+            var btn = document.getElementById("addActivityBtn");
+            var closeSpan = document.querySelector("#addActivityPopup .close-button");
+            var cancelBtn = document.querySelector("#addActivityPopup .cancel-btn");
+            var addActivityForm = document.getElementById("addActivityForm");
+            var activityNameInput = document.getElementById("activityName");
+            var popupMessage = document.getElementById("popupMessage");
+
+            const CLASS_ID = addActivityForm.dataset.classId;
+
+            if (!CLASS_ID) {
+                console.error("Error: Class ID not found. Cannot add activity.");
+                btn.disabled = true;
+            }
+
+            btn.onclick = function () {
+                popup.style.display = "flex";
+                popupMessage.style.display = 'none';
+                popupMessage.className = 'message-box';
+                activityNameInput.value = '';
+            };
+
+            function closePopup() {
+                popup.style.display = "none";
+                addActivityForm.reset();
+            }
+
+            closeSpan.onclick = closePopup;
+            cancelBtn.onclick = closePopup;
+
+            window.onclick = function (event) {
+                if (event.target === popup) {
+                    closePopup();
+                }
+            };
+
+            addActivityForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!CLASS_ID) {
+                    popupMessage.textContent = 'Class ID not found. Cannot add activity.';
+                    popupMessage.className = 'message-box error';
+                    popupMessage.style.display = 'block';
+                    return;
+                }
+
+                const activityName = activityNameInput.value.trim();
+                if (!activityName) {
+                    popupMessage.textContent = 'Activity name cannot be empty.';
+                    popupMessage.className = 'message-box error';
+                    popupMessage.style.display = 'block';
+                    return;
+                }
+
+                fetch(`/api/add_activity/${CLASS_ID}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ activityName: activityName })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.status === 'success') {
+                            popupMessage.textContent = data.message;
+                            popupMessage.className = 'message-box success';
+                            popupMessage.style.display = 'block';
+                            setTimeout(() => {
+                                closePopup();
+                                window.location.reload();
+                            }, 1500);
+                        } else {
+                            popupMessage.textContent = data.message;
+                            popupMessage.className = 'message-box error';
+                            popupMessage.style.display = 'block';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error adding activity:', error);
+                        popupMessage.textContent = 'An error occurred. Please try again.';
+                        popupMessage.className = 'message-box error';
+                        popupMessage.style.display = 'block';
+                    });
+            });
+        });
+    </script>
+</body>
+
+</html>

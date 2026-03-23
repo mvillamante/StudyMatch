@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMatch - Get Input</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F5F9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e6e7eb;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-button {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid transparent;
+            color: #5942B0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: #5942B0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-button svg {
+            width: 1.125rem;
+            height: 1.125rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            background: linear-gradient(135deg, #5942B0 0%, #7362b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            padding: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .left-section {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .left-section {
+                text-align: left;
+                margin-bottom: 0;
+            }
+        }
+
+        .subtitle {
+            color: #374151;
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 768px) {
+            .subtitle {
+                padding: 0;
+            }
+        }
+
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            color: #6B598F;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            color: #1f2937;
+            border: 2px solid #e5e7eb;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .input-field:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #9ca3af;
+        }
+
+        .generate-button {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #8670CD, #6d5db3);
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(134, 112, 205, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .generate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(134, 112, 205, 0.4);
+            background: linear-gradient(135deg, #6d5db3, #5a4d96);
+        }
+
+        .generate-button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .right-section {
+                padding: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.125rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{{ url_for('student_dashboard') }}" class="back-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                </svg>
+                Back
+            </a>
+        </div>
+        <div class="title">{{ class_data.name }}</div>
+        <div style="width: 80px;"></div>
+    </div>
+    
+    <div class="container">
+        <div class="left-section">
+            <p class="subtitle">Enter your study and performance metrics to predict your knowledge level</p>
+        </div>
+
+        <div class="right-section">
+            <form method="POST" action="{{ url_for('predict_student_cluster')}}">
+                 <input type="hidden" name="class_id" value="{{ class_id }}">
+                 
+            <div class="input-group">
+                <label for="stg">STG (Study Time for Goal Materials)</label>
+                <input type="number" id="stg" name="stg" placeholder="e.g., 0.7" class="input-field" step="0.001" min="0" max="1">
+            </div>
+
+            <div class="input-group">
+                <label for="scg">SCG (Repetition for Goal Materials)</label>
+                <input type="number" id="scg" name="scg" placeholder="e.g., 0.8" class="input-field" step="0.001" min="0" max="1">
+            </div>
+
+            <div class="input-group">
+                <label for="str">STR (Study Time for Related Objects)</label>
+                <input type="number" id="str" name="str" placeholder="e.g., 0.5" class="input-field" step="0.001" min="0" max="1">
+            </div>
+
+            <div class="input-group">
+                <label for="lpr">LPR (Exam Performance for Related Objects)</label>
+                <input type="number" id="lpr" name="lpr" placeholder="e.g., 0.6" class="input-field" step="0.001" min="0" max="1">
+            </div>
+
+            <div class="input-group">
+                <label for="peg">PEG (Exam Performance for Goal Objects)</label>
+                <input type="number" id="peg" name="peg" placeholder="e.g., 0.7" class="input-field" step="0.001" min="0" max="1">
+            </div>
+
+            <button type="submit" class="generate-button">
+                Generate Prediction
+            </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function generateResults() {
+
+            const stg = document.getElementById('stg').value;
+            const scg = document.getElementById('scg').value;
+            const str = document.getElementById('str').value;
+            const lpr = document.getElementById('lpr').value;
+            const peg = document.getElementById('peg').value;
+
+ 
+            if (!stg || !scg || !str || !lpr || !peg) {
+                alert('Please fill in all fields before generating.');
+                return;
+            }
+
+            const data = { stg, scg, str, lpr, peg };
+            
+            alert('Data collected! Results would be generated here.');
+            
+        }
+    </script>
+</body>
+
+</html>

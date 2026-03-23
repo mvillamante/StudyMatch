@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cluster Recommendation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F5F9;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e6e7eb;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-button {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid transparent;
+            color: #5942B0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: #5942B0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-button svg {
+            width: 1.125rem;
+            height: 1.125rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #727273;
+            background: linear-gradient(135deg, #5942B0 0%, #7362b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 32px auto;
+            margin-bottom: 32px;
+            animation: slideUp 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .main-recommendation {
+            text-align: center;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+        }
+
+        .cluster-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #979595;
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.025em;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #525252;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cluster-img {
+            width: 180px;
+            height: 180px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .input-label {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .input-grid li {
+            background: #f3f3f3;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #737373;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+
+        .input-grid li strong {
+            font-size: 12px;
+            font-weight: 600;
+            color: #737373;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+        }
+
+        .input-grid li span {
+            font-size: 1.125em;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fillProgress {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .title {
+                font-size: 1.75rem;
+            }
+
+            .input-label {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{{ url_for('student_dashboard') }}" class="back-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                </svg>
+                Back
+            </a>
+        </div>
+        <div class="title">Your Learning Profile</div>
+        <div style="width: 80px;"></div>
+    </div>
+    <div class="container">
+        <div class="card main-recommendation">
+            <div class="cluster-badge" id="clusterBadge">{{ cluster_title }}</div>
+            <img src="/static/assets/cluster_{{ cluster_id_for_image }}.png" class="cluster-img" />
+            <h2 class="section-title">Predicted Cluster Level</h2>
+            <p class="description" id="clusterDescription">
+                {{ cluster_description }}
+            </p>
+        </div>
+        <div class="card">
+            <h3 class="section-title">Cluster Summary</h3>
+            <div class="input-grid">
+                <ul class="input-label">
+                    {% for key, value in summary_inputs.items() %}
+                    <li><strong>{{ key.upper() }} ({{ input_labels[key] }}):</strong> <span>{{ value }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

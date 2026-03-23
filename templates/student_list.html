@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List - StudyMatch</title>
+    <style>
+        /* General Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #F0F5F9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e6e7eb;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-button {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid transparent;
+            color: #5942B0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: #5942B0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-button svg {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #5942B0, #7362b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1500px;
+            width: 60%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            flex-grow: 1;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            min-height: calc(100vh - 120px);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #1f2937;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #4A148C;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 350px;
+            margin: 1.5rem auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #a0a0a0;
+        }
+
+        .search-button {
+            background-color: #f5f5f5;
+            border: none;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .search-button svg {
+            width: 18px;
+            height: 18px;
+            color: #666;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .student-table th {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            color: #5942B0;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .student-table tbody tr {
+            cursor: pointer; 
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        
+        .student-table tbody tr:hover {
+            background-color: #f8f8f8;
+        }
+
+        .student-table td {
+            padding: 0.8rem 1rem;
+            color: #424242;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .student-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cluster-badge {
+            display: inline-block;
+            background: #7aac84;
+            color: #f6f6f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-na {
+            background: linear-gradient(135deg, #a0a0a0, #8c8c8c);
+            color: white;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .student-table tbody tr {
+            animation: fadeInUp 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #5942B0;
+        }
+
+        .close-button {
+            color: #aaa;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-button:hover, .close-button:focus {
+            color: #333;
+        }
+        
+        .modal-body p {
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .modal-body strong {
+            color: #4A148C;
+            font-weight: 600;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1.25rem;
+        }
+        
+        .performance-item {
+            background: #f8f8f8;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .performance-item .label {
+            display: block;
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+
+        .performance-item .value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            .title {
+                font-size: 1.1rem;
+            }
+            .main-container {
+                padding: 0 0.5rem;
+            }
+            .content-card {
+                padding: 1rem;
+                border-radius: 1rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .table-container {
+                overflow-x: auto;
+            }
+            .student-table {
+                min-width: 600px;
+            }
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            .search-form {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{{ url_for('educator_dashboard') }}" class="back-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                </svg>
+                Back
+            </a>
+        </div>
+        <div class="title">{{ class_data.name }}</div>
+        <div style="width: 80px;"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="content-card">
+            <div class="section-header">
+                <h2 class="section-title">Student List</h2>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalStudents">{{ students|length or 0 }}</span>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="activeClusters">{{ students|selectattr('cluster_id')|list|length or 0 }}</span>
+                    <div class="stat-label">Clustered Students</div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <form action="{{ url_for('educator_class_page', class_id=class_id) }}" method="get" class="search-form">
+                    <input type="text" class="search-input" name="search" placeholder="Search students..."
+                        value="{{ search_term if search_term }}">
+                    <button type="submit" class="search-button">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Student Cluster</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if students %}
+                        {% for student in students %}
+                        <tr class="student-row"
+                            data-student-id="{{ student.student_id }}"
+                            data-first-name="{{ student.first_name }}"
+                            data-last-name="{{ student.last_name }}"
+                            data-cluster-title="{{ student.cluster_title }}"
+                            data-cluster-description="{{ student.cluster_description or 'No description available.' }}"
+                            data-stg="{{ student.stg }}"
+                            data-scg="{{ student.scg }}"
+                            data-str="{{ student.str }}"
+                            data-lpr="{{ student.lpr }}"
+                            data-peg="{{ student.peg }}">
+                            <td><strong>{{ student.student_id }}</strong></td>
+                            <td>{{ student.first_name }} {{ student.last_name }}</td>
+                            <td>
+                                {% if student.cluster_title %}
+                                <span class="cluster-badge">Cluster {{ student.cluster_id }}</span>
+                                {% else %}
+                                <span class="cluster-badge score-na">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="no-data">
+                                {% if search_term %}
+                                No students match your search criteria.
+                                {% else %}
+                                No students enrolled in this class yet.
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="studentDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Student Details</h3>
+                <span class="close-button">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Name:</strong> <span id="modalStudentName"></span></p>
+                <p><strong>Cluster:</strong> <span id="modalClusterTitle"></span></p>
+                <p><strong>Description:</strong> <span id="modalClusterDescription"></span></p>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <span class="label">STG</span>
+                        <span class="value" id="modalSTG"></span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="label">SCG</span>
+                        <span class="value" id="modalSCG"></span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="label">STR</span>
+                        <span class="value" id="modalSTR"></span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="label">LPR</span>
+                        <span class="value" id="modalLPR"></span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="label">PEG</span>
+                        <span class="value" id="modalPEG"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const modal = document.getElementById('studentDetailModal');
+        const closeModalButton = modal.querySelector('.close-button');
+
+        function openModal(row) {
+            const student = row.dataset;
+            document.getElementById('modalStudentName').textContent = `${student.firstName} ${student.lastName}`;
+            document.getElementById('modalClusterTitle').textContent = student.clusterTitle || 'N/A';
+            document.getElementById('modalClusterDescription').textContent = student.clusterDescription || 'No description available.';
+            document.getElementById('modalSTG').textContent = student.stg || 'N/A';
+            document.getElementById('modalSCG').textContent = student.scg || 'N/A';
+            document.getElementById('modalSTR').textContent = student.str || 'N/A';
+            document.getElementById('modalLPR').textContent = student.lpr || 'N/A';
+            document.getElementById('modalPEG').textContent = student.peg || 'N/A';
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        document.querySelectorAll('.student-row').forEach(row => {
+            row.addEventListener('click', () => {
+                openModal(row);
+            });
+        });
+
+        closeModalButton.addEventListener('click', closeModal);
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        document.documentElement.style.scrollBehavior = 'smooth';
+        const tableRows = document.querySelectorAll('.student-table tbody tr');
+        tableRows.forEach((row, index) => {
+            row.style.animationDelay = `${index * 0.05}s`;
+        });
+    </script>
+</body>
+</html>

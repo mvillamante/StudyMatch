@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMatch – Student Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F0F5F9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .greeting {
+      color: #5942B0;
+      font-weight: 400;
+      font-size: 1.8rem;
+    }
+
+    .greeting span {
+      font-weight: 600;
+    }
+
+    .subgreeting {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .logout-btn {
+      background: #F44336;
+      color: white;
+      text-decoration: none;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #D32F2F;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      flex: 1;
+      padding: 30px 80px;
+    }
+
+    .dashboard-title {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .subject-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .subject-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 220px;
+      height: 100%;
+      gap: 8px;
+      color: inherit;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      background: #F8F8FC;
+      border-color: #5942B0;
+      color: #5942B0;
+    }
+
+    .subject-card .subject-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #5942B0;
+      margin-bottom: 0;
+    }
+
+    .subject-card .subject-description {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.4;
+      margin-bottom: 0;
+      flex-grow: 1;
+    }
+
+    .join-class-card {
+      background: #fff;
+      padding: 30px;
+      text-align: center;
+      border-radius: 12px;
+      border: 2px dashed #5942B0;
+      color: #5942B0;
+      font-size: 1.4rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s ease, border-color 0.25s, color 0.25s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .join-class-card:hover {
+      transform: translateY(-5px);
+      border-color: #5942B0;
+      color: #5942B0;
+    }
+
+    .join-class-card .plus-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .no-classes {
+      font-size: 1.2rem;
+      color: #777;
+      padding: 20px;
+      background: #f8f8f8;
+      border-radius: 10px;
+      border: 1px dashed #ccc;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .modal-content h2 {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .modal-content button {
+      background: #5942B0;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+
+    .modal-content button:hover {
+      background: #422f8a;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      color: #aaa;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .no-class-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .no-class-wrapper .no-classes-message {
+      margin: 0;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .no-class-wrapper .join-class-card {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .completed-badge {
+      background-color: #28a745;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      align-self: flex-start;
+      margin-top: auto;
+      margin-top: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+    @media (max-width:768px) {
+      .dashboard-title {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+      }
+
+      .header {
+        padding: 15px 20px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .greeting {
+        font-size: 1.5rem;
+      }
+
+      .subgreeting {
+        font-size: 0.9rem;
+      }
+
+      .logout-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+
+      .subject-card,
+      .join-class-card {
+        padding: 20px;
+        font-size: 1.2rem;
+      }
+
+      .join-class-card .plus-icon {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div>
+      {% if 'username' in session %}
+      <div class="greeting"><span>Hi, @{{session['username']}}!</span></div>
+      <div class="subgreeting">Welcome back to StudyMatch.</div>
+    </div>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    {% endif %}
+  </div>
+
+  <div class="container">
+    <div class="dashboard-title">Your Enrolled Subjects</div>
+    <div id="enrolledSubjects"></div>
+    <div id="noClassWrapper" class="no-class-wrapper" style="display: none;">
+      <div class="no-classes-message">You haven't joined any classes yet.</div>
+      <div class="join-class-card" onclick="openJoinModal()">
+        <div class="plus-icon">+</div>
+        <div>Join class</div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div id="joinModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeJoinModal()">&times;</span>
+      <h2>Enter Class Code</h2>
+      <input type="text" id="classCode" placeholder="e.g., FAQWTC">
+      <button onclick="joinClass()">Join Class</button>
+      <div id="joinMessage" style="margin-top: 15px; font-weight: 600;"></div>
+    </div>
+  </div>
+
+  <script>
+    const enrolledDiv = document.getElementById('enrolledSubjects');
+    const joinModal = document.getElementById('joinModal');
+    const joinMessageEl = document.getElementById('joinMessage');
+
+    async function loadSubjects() {
+      enrolledDiv.innerHTML = '<p style="text-align: center; color: #777;">Loading your classes...</p>';
+
+      try {
+        const response = await fetch('/api/student/classes');
+        const data = await response.json();
+
+        if (data.status === 'success') {
+          const studentClasses = data.data;
+          enrolledDiv.innerHTML = '';
+          const list = document.createElement('div');
+          list.className = 'subject-list';
+
+          if (studentClasses.length === 0) {
+            enrolledDiv.innerHTML = `
+                        <div class="no-class-wrapper">
+                            <div class="no-classes-message">You haven't joined any classes yet.</div>
+                            <div class="join-class-card" onclick="openJoinModal()">
+                                <div class="plus-icon">+</div>
+                                <div>Join class</div>
+                            </div>
+                        </div>`;
+          } else {
+            studentClasses.forEach(subject => {
+              const a = document.createElement('a');
+              a.href = `/student/class/${subject.class_id}`;
+              a.className = 'subject-card';
+              a.style.position = 'relative';
+
+              if (subject.cluster_id) {
+                a.href = `/student/recommendation/${subject.class_id}/${subject.cluster_id}`;
+              } else {
+                a.href = `/student/class/${subject.class_id}`;
+              }
+
+              const classNameEl = document.createElement('div');
+              classNameEl.className = 'subject-title';
+              classNameEl.textContent = subject.class_name;
+
+              const descriptionEl = document.createElement('p');
+              descriptionEl.className = 'subject-description';
+              descriptionEl.textContent = subject.description;
+
+              a.appendChild(classNameEl);
+              a.appendChild(descriptionEl);
+
+              if (subject.cluster_id) {
+                const completedBadge = document.createElement('div')
+                completedBadge.className = 'completed-badge';
+                completedBadge.textContent = 'Completed';
+                a.appendChild(completedBadge)
+              }
+
+              list.appendChild(a);
+            });
+
+            const joinCard = document.createElement('div');
+            joinCard.className = 'join-class-card';
+            joinCard.onclick = openJoinModal;
+            joinCard.innerHTML = '<div class="plus-icon">+</div><div>Join class</div>';
+            list.appendChild(joinCard);
+
+            enrolledDiv.appendChild(list);
+          }
+
+        } else {
+          enrolledDiv.innerHTML = `<p style="text-align: center; color: #f44336;">Error: ${data.message}</p>`;
+        }
+      } catch (error) {
+        console.error('Error fetching classes:', error);
+        enrolledDiv.innerHTML = `<p style="text-align: center; color: #f44336;">Failed to load classes. Please try again later.</p>`;
+      }
+    }
+
+    function openJoinModal() {
+      joinModal.style.display = 'flex';
+      joinMessageEl.textContent = '';
+      document.getElementById('classCode').value = '';
+    }
+
+    function closeJoinModal() {
+      joinModal.style.display = 'none';
+    }
+
+    async function joinClass() {
+      const code = document.getElementById('classCode').value.trim();
+      joinMessageEl.textContent = '';
+      if (!code) {
+        joinMessageEl.textContent = 'Please enter a class code.';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/student/join_class', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ join_code: code }),
+        });
+        const data = await response.json();
+
+        if (data.status === 'success') {
+          joinMessageEl.textContent = data.message;
+          joinMessageEl.style.color = 'green';
+          setTimeout(() => {
+            closeJoinModal();
+            loadSubjects();
+          }, 1500);
+        } else {
+          joinMessageEl.textContent = data.message;
+          joinMessageEl.style.color = 'red';
+        }
+      } catch (error) {
+        console.error('Error joining class:', error);
+        joinMessageEl.textContent = 'An error occurred. Please try again.';
+        joinMessageEl.style.color = 'red';
+      }
+    }
+
+    window.onclick = e => {
+      if (e.target === joinModal) closeJoinModal();
+    };
+
+    loadSubjects();
+  </script>
+
+</body>
+
+</html>
